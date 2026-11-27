@@ -1,6 +1,11 @@
 services:
   continuwuity:
-    image: jadedblueeyes/continuwuity:v26.11.0-alpha.2
+    image: jadedblueeyes/continuwuity:main
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
+      CONTINUWUITY_SERVER_NAME: ${CONTINUWUITY_SERVER_NAME:-example.invalid}
+      CONTINUWUITY_DATABASE_PATH: /data
+      CONTINUWUITY_ADDRESS: 0.0.0.0
+    volumes:
+      - ./data:/data

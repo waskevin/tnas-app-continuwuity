@@ -7,7 +7,7 @@ TOS 应用仓库说明：Continuwuity 的容器化部署与应用中心打包准
 Continuwuity 是一个可在自有 NAS 上运行的容器应用。
 
 - 上游项目：https://continuwuity.org/
-- Docker 镜像：jadedblueeyes/continuwuity:v26.11.0-alpha.2
+- Docker 镜像：jadedblueeyes/continuwuity:main
 - 项目仓库：https://github.com/waskevin/tnas-app-continuwuity
 
 ## 双架构支持
@@ -17,12 +17,16 @@ Continuwuity 是一个可在自有 NAS 上运行的容器应用。
 - linux/amd64（x86_64）
 - linux/arm64（aarch64）
 
-镜像版本固定为 v26.11.0-alpha.2，不使用 latest。发布前应分别在 amd64 与 arm64 节点完成镜像拉取和启动检查。
+镜像版本固定为 `main` 标签，不使用未锁定的其他标签。发布前应分别在 amd64 与 arm64 节点完成镜像拉取和启动检查。
 
 ## Docker 运行示例
 
 ```bash
-docker run -d --name continuwuity --restart unless-stopped -e TZ=Asia/Shanghai jadedblueeyes/continuwuity:v26.11.0-alpha.2
+docker run -d --name continuwuity --restart unless-stopped \
+  -e CONTINUWUITY_SERVER_NAME=example.invalid \
+  -e CONTINUWUITY_DATABASE_PATH=/data \
+  -e CONTINUWUITY_ADDRESS=0.0.0.0 \
+  -v ./data:/data jadedblueeyes/continuwuity:main
 ```
 
 如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。

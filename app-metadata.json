@@ -1,8 +1,8 @@
 {
   "name": "Continuwuity",
   "source": "https://continuwuity.org/",
-  "docker_image": "jadedblueeyes/continuwuity:v26.11.0-alpha.2",
-  "version": "v26.11.0-alpha.2",
+  "docker_image": "jadedblueeyes/continuwuity:main",
+  "version": "main",
   "repository": "https://github.com/waskevin/tnas-app-continuwuity",
   "architectures": [
     "linux/amd64",
