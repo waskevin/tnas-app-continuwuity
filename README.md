@@ -1,14 +1,16 @@
 # Continuwuity for TerraMaster TOS
 
-TOS 应用仓库说明：Continuwuity 的容器化部署与应用中心打包准备。
+Continuwuity  是面向 TerraMaster TOS 的应用说明与部署文档。
 
 ## 应用简介
 
-Continuwuity 是一个可在自有 NAS 上运行的容器应用。
+Continuwuity 是一个兼容 Matrix 协议的自托管 homeserver，提供客户端/联邦 API、用户与房间数据存储，并可在自有 NAS 上运行。
 
 - 上游项目：https://continuwuity.org/
 - Docker 镜像：jadedblueeyes/continuwuity:main
 - 项目仓库：https://github.com/waskevin/tnas-app-continuwuity
+- 默认容器监听端口：8008；NAS 映射端口：10023。
+- 数据目录：`/data`，用于 RocksDB 数据及媒体文件，已配置为持久化挂载。
 
 ## 双架构支持
 
@@ -43,7 +45,6 @@ docker run -d --name continuwuity --restart unless-stopped \
 - 版本：固定版本标签，变更时更新说明。
 - 权限：默认不使用 privileged 和 host network。
 - 许可证：以 Continuwuity 上游项目许可证为准。
-- 本仓库仅包含 TerraMaster 应用说明与打包准备文件，不代表已提交 TerraMaster 审核。
 
 ## 相关链接
 
