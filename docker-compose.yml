@@ -7,5 +7,8 @@ services:
       CONTINUWUITY_SERVER_NAME: ${CONTINUWUITY_SERVER_NAME:-example.invalid}
       CONTINUWUITY_DATABASE_PATH: /data
       CONTINUWUITY_ADDRESS: 0.0.0.0
+      CONTINUWUITY_PORT: 8008
+    ports:
+      - "10023:8008"
     volumes:
       - ./data:/data
